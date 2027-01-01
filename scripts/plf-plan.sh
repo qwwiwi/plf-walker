@@ -18,7 +18,8 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Validate date
-if ! date -j -f "%Y-%m-%d" "$CART_OPEN" "+%Y-%m-%d" >/dev/null 2>&1; then
+if ! [[ "$CART_OPEN" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] ||
+  [[ "$(date -j -f "%Y-%m-%d" "$CART_OPEN" "+%Y-%m-%d" 2>/dev/null || date -d "$CART_OPEN" "+%Y-%m-%d" 2>/dev/null)" != "$CART_OPEN" ]]; then
   echo "Invalid date format. Expected YYYY-MM-DD, got: $CART_OPEN"
   exit 2
 fi
